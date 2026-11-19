@@ -47,9 +47,9 @@
                 <div>
                     <h3 class="text-2xl md:text-3xl font-light text-slate-800 mb-6" style="color: #1e293b; font-size: 28px; font-weight: 300; margin-bottom: 24px;">
                         @if($isEn)
-                            What is <span style="color: #ae3033; font-weight: 600;">Defenxor DISC ?</span>
+                            What is <span style="color: #ae3033; font-weight: 600;">DISC ?</span>
                         @else
-                            Apa Itu <span style="color: #ae3033; font-weight: 600;">Defenxor DISC ?</span>
+                            Apa Itu <span style="color: #ae3033; font-weight: 600;">DISC ?</span>
                         @endif
                     </h3>
                     <p class="text-sm md:text-base leading-relaxed text-slate-600 mb-4" style="color: #475569; font-size: 15px; line-height: 1.7; margin-bottom: 16px;">
@@ -304,10 +304,12 @@
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px;">
                 <!-- FAQ 1 -->
-                <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                    <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                        <span style="padding-right: 16px;">{{ $isEn ? 'Why do enterprises in Indonesia need a cyber security consultant?' : 'Mengapa perusahaan enterprise di Indonesia butuh cyber security consultant?' }}</span>
-                        <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                    <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                            <span>{{ $isEn ? 'Why do enterprises in Indonesia need a cyber security consultant?' : 'Mengapa perusahaan enterprise di Indonesia butuh cyber security consultant?' }}</span>
+                            <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                        </div>
                     </summary>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                         {{ $isEn ? 'Cyber threats in Indonesia continue to rise, and regulations (such as UU PDP) mandate strict data protection. Cybersecurity consultants help identify blind spots missed by internal teams, provide independent validation, and ensure optimal regulatory compliance.' : 'Ancaman siber di Indonesia terus meningkat dan regulasi (seperti UU PDP) mewajibkan perlindungan data yang ketat. Cyber security consultant membantu mengidentifikasi celah yang terlewat oleh tim internal, memberikan panduan independen, dan memastikan kepatuhan regulasi secara optimal.' }}
@@ -315,10 +317,12 @@
                 </details>
 
                 <!-- FAQ 2 -->
-                <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                    <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                        <span style="padding-right: 16px;">{{ $isEn ? 'When should an enterprise conduct a security assessment?' : 'Kapan perusahaan perlu melakukan security assessment?' }}</span>
-                        <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                    <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                            <span>{{ $isEn ? 'When should an enterprise conduct a security assessment?' : 'Kapan perusahaan perlu melakukan security assessment?' }}</span>
+                            <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                        </div>
                     </summary>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                         {{ $isEn ? 'Security assessments should be performed periodically (at least 1–2 times a year), before launching new critical systems or applications, after major infrastructure updates, or when preparing for compliance audits (such as ISO 27001 and PCI-DSS).' : 'Security assessment disarankan dilakukan secara berkala (minimal 1-2 kali setahun), sebelum peluncuran sistem atau aplikasi baru, setelah perubahan infrastruktur besar, atau saat mempersiapkan sertifikasi kepatuhan (seperti ISO 27001 dan PCI-DSS).' }}
@@ -326,10 +330,12 @@
                 </details>
 
                 <!-- FAQ 3 -->
-                <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                    <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                        <span style="padding-right: 16px;">{{ $isEn ? 'What does a Cyber Security Consultant do?' : 'Apa yang dilakukan Cyber Security Consultant?' }}</span>
-                        <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                    <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                            <span>{{ $isEn ? 'What does a Cyber Security Consultant do?' : 'Apa yang dilakukan Cyber Security Consultant?' }}</span>
+                            <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                        </div>
                     </summary>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                         {{ $isEn ? 'Consultants evaluate security architectures, conduct penetration testing, assess compliance risks, design security governance policies, and provide practical roadmaps to fortify your organization\'s cyber defense posture.' : 'Konsultan mengevaluasi arsitektur keamanan, melakukan penetration testing, menilai risiko kepatuhan, merancang kebijakan keamanan informasi, dan memberikan rekomendasi praktis untuk memperkuat postur pertahanan siber organisasi Anda.' }}
@@ -337,10 +343,12 @@
                 </details>
 
                 <!-- FAQ 4 -->
-                <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                    <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                        <span style="padding-right: 16px;">{{ $isEn ? 'Is DISC only for large enterprises?' : 'Apakah DISC hanya untuk perusahaan besar?' }}</span>
-                        <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                    <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                            <span>{{ $isEn ? 'Is DISC only for large enterprises?' : 'Apakah DISC hanya untuk perusahaan besar?' }}</span>
+                            <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                        </div>
                     </summary>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                         {{ $isEn ? 'No. DISC services are designed to be flexible and scalable, adaptable for mid-market businesses to large enterprise organizations across banking, fintech, healthcare, logistics, and digital services.' : 'Tidak. Layanan DISC dirancang fleksibel dan scalable, dapat disesuaikan untuk perusahaan skala menengah hingga enterprise besar di berbagai sektor seperti perbankan, fintech, logistik, dan e-commerce.' }}

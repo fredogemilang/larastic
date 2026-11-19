@@ -11,13 +11,13 @@ class DefenxorPagesSeeder extends Seeder
     {
         // ─── HOME PAGE ─────────────────────────────────────────
         Page::updateOrCreate(
-            ['slug' => 'home'],
+            ['slug' => 'home', 'locale' => 'id'],
             [
                 'title' => 'Defenxor — Managed Security Services Provider',
                 'template' => 'home',
                 'status' => 'published',
                 'seo_title' => 'Defenxor — Managed Security Services Provider',
-                'seo_description' => 'Defenxor adalah penyedia keamanan terintegrasi untuk bisnis. Kami membantu Anda mengurangi kompleksitas dalam mengurus keamanan TI.',
+                'seo_description' => 'Defenxor adalah penyedia keamanan terintegrasi untuk bisnis. Kami membantu Anda mengurangi kompleksitas dalam mengurus keamanan IT.',
                 'sort_order' => 1,
                 'content_blocks' => [
                     'slides' => [
@@ -44,7 +44,7 @@ class DefenxorPagesSeeder extends Seeder
                     ],
                     'why_section' => [
                         'title' => 'Mengapa Defenxor ?',
-                        'subtitle' => 'Melalui TI, bisnis Anda terhubung dengan pelanggan secara global. Oleh karenanya, permasalahan terkait TI haruslah dicegah karena akan berdampak negatif pada bisnis Anda. Ancaman terhadap sistem TI terus berkembang. Mengamankan bisnis TI Anda membutuhkan keahlian serta investasi yang tinggi. Defenxor menghilangkan kompleksitas dan menurunkan cost-of-ownership dalam menggunakan security platform yang dapat memastikan bisnis berjalan lancar. Dengan demikian, Anda dapat lebih fokus dengan aspek bisnis Anda yang lain.',
+                        'subtitle' => 'Melalui IT, bisnis Anda terhubung dengan pelanggan secara global. Oleh karenanya, permasalahan terkait IT haruslah dicegah karena akan berdampak negatif pada bisnis Anda. Ancaman terhadap sistem IT terus berkembang. Mengamankan bisnis IT Anda membutuhkan keahlian serta investasi yang tinggi. Defenxor menghilangkan kompleksitas dan menurunkan cost-of-ownership dalam menggunakan security platform yang dapat memastikan bisnis berjalan lancar. Dengan demikian, Anda dapat lebih fokus dengan aspek bisnis Anda yang lain.',
                     ],
                     'features' => [
                         ['img' => '1.webp', 'title' => 'Pemantauan Keamanan', 'description' => 'Memonitor peristiwa keamanan selama 24/7 oleh para analis yang mumpuni.'],
@@ -52,11 +52,63 @@ class DefenxorPagesSeeder extends Seeder
                         ['img' => '3.webp', 'title' => 'Manajemen Kerentanan (vulnerability)', 'description' => 'Secara proaktif mencari kelemahan serta solusi untuk mengatasinya.'],
                         ['img' => '4.webp', 'title' => 'Aplikasi mobile', 'description' => 'Konsultasi secara online dengan para analis, pantau perkembangan, serta dapatkan pemberitahuan secara real-time perihal permasalahan keamanan yang timbul.'],
                         ['img' => '5.webp', 'title' => 'Pengoleksian dan Manajemen log', 'description' => 'Kumpulkan, korelasikan, dan lakukan analisis log dengan SIEM dan teknologi pencarian teks.'],
-                        ['img' => '6.webp', 'title' => 'Mencatat data jaringan & forensik', 'description' => 'Mencatat traffic jaringan untuk menemukan ancaman serta kebutuhan forensik.'],
+                        ['img' => '6.webp', 'title' => 'Mencatat data jaringan dan forensik', 'description' => 'Mencatat traffic jaringan untuk menemukan ancaman serta kebutuhan forensik.'],
                     ],
                     'cta' => [
                         'title' => 'Kami Senang Menjawab Pertanyaan Anda',
                         'description' => 'Apakah Anda punya pertanyaan terkait layanan kami? Anda ingin mendapatkan layanan dan penawaran yang sesuai dengan kebutuhan Anda? Hubungilah kami sekarang untuk memenuhi segala kebutuhan Anda. Kami telah menyediakan beberapa cara untuk Anda menghubungi kami, melalui telepon di (+62 21) 2902 3055',
+                    ],
+                ],
+            ]
+        );
+
+        Page::updateOrCreate(
+            ['slug' => 'home', 'locale' => 'en'],
+            [
+                'title' => 'Defenxor — Managed Security Services Provider',
+                'template' => 'home',
+                'status' => 'published',
+                'seo_title' => 'Defenxor — Managed Security Services Provider',
+                'seo_description' => 'Defenxor is an integrated security provider for businesses. We help reduce the complexity of managing IT security.',
+                'sort_order' => 1,
+                'content_blocks' => [
+                    'slides' => [
+                        [
+                            'title' => 'Threats Keep Evolving<br>Your Security Must Be Faster',
+                            'subtitle' => 'Defenxor helps organizations in Indonesia detect, respond to, and manage cyber threats through 24/7 managed security, threat intelligence, security consulting, and security integration.',
+                            'image' => '/assets/img/bg1.webp',
+                            'side_image' => '/assets/img/DIMS-Main-Feature-1.webp',
+                        ],
+                        [
+                            'title' => 'From IT Security Hardware to Software, All Your Needs Covered',
+                            'subtitle' => 'Defenxor helps you avoid heavy upfront CAPEX investments for security appliances through our flexible payment programs, shifting them into predictable operational expenses (OPEX) to maximize your business ROI.',
+                            'image' => '/assets/img/bg2.webp',
+                            'side_image' => '/assets/img/DISI-Main-Feature-1024x534.webp',
+                        ],
+                    ],
+                    'siapa_kami' => [
+                        'title' => 'About',
+                        'body' => 'Based in Jakarta, Defenxor delivers DIMS (managed security), DISC (security consulting), and DISI (security infrastructure integration) to help organizations monitor, evaluate, integrate, and strengthen their IT infrastructure security.',
+                        'cta_text' => 'Secure Your Business',
+                        'cta_url' => 'https://forms.cloud.microsoft/pages/responsepage.aspx?id=pmuMKTp9uEuBlt-qXfsxv71xA9X3CdBLgmi2RkLAy_ZUM045QlUzSDJGTzRRNzNSWlcxSVBXUkVVWS4u&route=shorturl',
+                        'video' => '/storage/media/2026/05/M7jluLTXqf634RZWXgg7jZNMkAahdDFYvEcfBQzc.webm',
+                        'youtube_id' => 'iat5nHMo9t0',
+                    ],
+                    'why_section' => [
+                        'title' => 'Why Defenxor ?',
+                        'subtitle' => 'Through IT, your business is connected to customers globally. Therefore, IT-related issues must be prevented as they will negatively impact your business. Threats against IT systems continue to evolve. Securing your IT business requires high expertise and investment. Defenxor eliminates complexity and lowers the cost-of-ownership in using a security platform that ensures smooth business operations, allowing you to focus on other aspects of your business.',
+                    ],
+                    'features' => [
+                        ['img' => '1.webp', 'title' => 'Security Monitoring', 'description' => '24/7 security event monitoring by qualified analysts.'],
+                        ['img' => '2.webp', 'title' => 'Incident Response and Management', 'description' => 'Respond rapidly to minimize the impact of breaches and data loss.'],
+                        ['img' => '3.webp', 'title' => 'Vulnerability Management', 'description' => 'Proactively identify weaknesses and solutions to remediate them.'],
+                        ['img' => '4.webp', 'title' => 'Mobile Application', 'description' => 'Consult online with analysts, track progress, and receive real-time notifications regarding emerging security issues.'],
+                        ['img' => '5.webp', 'title' => 'Log Collection and Management', 'description' => 'Collect, correlate, and analyze logs with SIEM and full-text search technologies.'],
+                        ['img' => '6.webp', 'title' => 'Network Data Capture and Forensics', 'description' => 'Capture network traffic for threat hunting and forensic requirements.'],
+                    ],
+                    'cta' => [
+                        'title' => 'We Are Happy to Answer Your Questions',
+                        'description' => 'Do you have questions about our services or want tailored solutions and proposals for your needs? Contact us today by phone at (+62 21) 2902 3055.',
                     ],
                 ],
             ]
@@ -265,7 +317,7 @@ class DefenxorPagesSeeder extends Seeder
                 'cta_url' => '#apa-itu-disc',
             ],
             'what_is' => [
-                'title' => 'Apa Itu Defenxor DISC ?',
+                'title' => 'Apa Itu DISC ?',
                 'paragraphs' => [
                     'Defenxor Intelligence Security Consulting (DISC) adalah layanan cyber security consulting yang membantu perusahaan memahami kondisi keamanan, menemukan security gaps, dan menentukan langkah perbaikan yang tepat.',
                     'DISC mencakup security assessment, security audit, security advisory, penetration testing, incident response, dan security certification untuk membantu enterprise membangun security posture yang lebih kuat.',
@@ -393,7 +445,7 @@ class DefenxorPagesSeeder extends Seeder
                 'cta_url' => '#apa-itu-disc',
             ],
             'what_is' => [
-                'title' => 'What is Defenxor DISC ?',
+                'title' => 'What is DISC ?',
                 'paragraphs' => [
                     'Defenxor Intelligence Security Consulting (DISC) is a cyber security consulting service that helps organizations understand their security posture, discover security gaps, and define targeted remediation steps.',
                     'DISC covers security assessment, security audit, security advisory, penetration testing, incident response, and security certification to help enterprises establish a resilient security posture.',
@@ -515,13 +567,13 @@ class DefenxorPagesSeeder extends Seeder
                 'subtitle' => 'Comprehensive Security Integrator',
             ],
             'hero' => [
-                'title' => 'Comprehensive Security Integrator for Enterprise',
+                'title' => 'Comprehensive Security Integrator untuk Enterprise',
                 'subtitle' => 'Defenxor Intelligence Security Integrator (DISI) menyatukan berbagai teknologi keamanan menjadi satu defense ecosystem yang terintegrasi.',
-                'cta_text' => 'Build Your Security Ecosystem',
+                'cta_text' => 'Bangun Ekosistem Keamanan Anda',
                 'cta_url' => '#apa-itu-disi',
             ],
             'what_is' => [
-                'title' => 'Apa Itu Defenxor DISI ?',
+                'title' => 'Apa Itu DISI ?',
                 'description' => 'Defenxor Intelligence Security Integrator (DISI) membantu enterprise di Indonesia merancang, mengimplementasikan, mengintegrasikan, dan mengoptimalkan infrastruktur keamanan multi-vendor agar lebih scalable, efektif, dan siap menghadapi ancaman yang terus berkembang.',
                 'image' => '/assets/img/disi-logo.webp',
             ],
@@ -594,9 +646,9 @@ class DefenxorPagesSeeder extends Seeder
                 ],
             ],
             'cta_banner' => [
-                'title' => 'Security Stack Works as One',
+                'title' => 'Security Stack yang Saling Terhubung',
                 'subtitle' => 'Satukan semua security stack, kurangi security gaps, dan bangun defense ecosystem yang siap mendukung pertumbuhan bisnis Anda.',
-                'cta_text' => 'Design Your Security Ecosystem',
+                'cta_text' => 'Rancang Ekosistem Keamanan Anda',
                 'cta_url' => 'https://forms.cloud.microsoft/pages/responsepage.aspx?id=pmuMKTp9uEuBlt-qXfsxv71xA9X3CdBLgmi2RkLAy_ZUM045QlUzSDJGTzRRNzNSWlcxSVBXUkVVWS4u&route=shorturl',
                 'image' => '/assets/img/disi-server-shields.webp',
             ],
@@ -635,7 +687,7 @@ class DefenxorPagesSeeder extends Seeder
                 'cta_url' => '#apa-itu-disi',
             ],
             'what_is' => [
-                'title' => 'What is Defenxor DISI ?',
+                'title' => 'What is DISI ?',
                 'description' => 'Defenxor Intelligence Security Integrator (DISI) helps enterprises in Indonesia design, implement, integrate, and optimize multi-vendor security infrastructures to be more scalable, effective, and prepared for evolving threats.',
                 'image' => '/assets/img/disi-logo.webp',
             ],

@@ -21,7 +21,7 @@
     <section class="py-12 md:py-16 bg-white" style="background-color: #ffffff; padding: 48px 16px;">
         <div class="max-w-[1140px] mx-auto text-center" style="max-width: 1140px; margin: 0 auto; text-align: center;">
             <h2 class="text-2xl md:text-3xl lg:text-[34px] font-semibold text-slate-900 leading-snug mb-4" style="color: #0f172a; font-size: 28px; line-height: 1.35; margin-bottom: 16px; font-weight: 600;">
-                Comprehensive Security Integrator for Enterprise
+                {{ $isEn ? 'Comprehensive Security Integrator for Enterprise' : 'Comprehensive Security Integrator untuk Enterprise' }}
             </h2>
             <p class="max-w-3xl mx-auto text-sm md:text-[15px] text-slate-600 leading-relaxed mb-6 font-normal" style="max-width: 760px; margin: 0 auto 24px auto; color: #475569; font-size: 15px; line-height: 1.6;">
                 @if($isEn)
@@ -32,13 +32,13 @@
             </p>
             <div>
                 <a href="#apa-itu-disi" class="inline-block text-white font-semibold text-sm transition-opacity hover:opacity-90 shadow-sm" style="background-color: #ae3033; color: #ffffff; font-size: 14px; font-weight: 600; padding: 10px 24px; border-radius: 4px; text-decoration: none;">
-                    Build Your Security Ecosystem
+                    {{ $isEn ? 'Build Your Security Ecosystem' : 'Bangun Ekosistem Keamanan Anda' }}
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Section 1: Apa Itu Defenxor DISI ? -->
+    <!-- Section 1: Apa Itu DISI ? -->
     <section id="apa-itu-disi" class="py-12 bg-white" style="background-color: #ffffff; padding: 48px 16px;">
         <div class="max-w-[1140px] mx-auto" style="max-width: 1140px; margin: 0 auto;">
             <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -46,9 +46,9 @@
                 <div>
                     <h3 class="text-2xl md:text-3xl font-light text-slate-800 mb-6" style="color: #1e293b; font-size: 28px; font-weight: 300; margin-bottom: 24px;">
                         @if($isEn)
-                            What is <span style="color: #ae3033; font-weight: 600;">Defenxor DISI ?</span>
+                            What is <span style="color: #ae3033; font-weight: 600;">DISI ?</span>
                         @else
-                            Apa Itu <span style="color: #ae3033; font-weight: 600;">Defenxor DISI ?</span>
+                            Apa Itu <span style="color: #ae3033; font-weight: 600;">DISI ?</span>
                         @endif
                     </h3>
                     <p class="text-sm md:text-base leading-relaxed text-slate-600 mb-4" style="color: #475569; font-size: 15px; line-height: 1.7; margin-bottom: 16px;">
@@ -328,10 +328,12 @@
                 <!-- Column 1 (3 items) -->
                 <div class="space-y-4" style="display: flex; flex-direction: column; gap: 16px;">
                     <!-- FAQ 1 -->
-                    <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                        <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                            <span style="padding-right: 16px;">{{ $isEn ? 'What is a Security Integrator?' : 'Apa itu Security Integrator?' }}</span>
-                            <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                    <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                        <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                                <span>{{ $isEn ? 'What is a Security Integrator?' : 'Apa itu Security Integrator?' }}</span>
+                                <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                            </div>
                         </summary>
                         <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                             {{ $isEn ? 'A security integrator is a specialized partner that designs, deploys, and harmonizes multiple security technologies to operate cohesively as a unified security ecosystem.' : 'Security integrator adalah partner yang merancang dan menggabungkan berbagai teknologi keamanan agar dapat bekerja sebagai satu ekosistem yang terintegrasi.' }}
@@ -339,10 +341,12 @@
                     </details>
 
                     <!-- FAQ 2 -->
-                    <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                        <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                            <span style="padding-right: 16px;">{{ $isEn ? "What is Defenxor's role as a Security Integrator?" : 'Apa peran Defenxor sebagai Security Integrator?' }}</span>
-                            <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                    <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                        <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                                <span>{{ $isEn ? "What is Defenxor's role as a Security Integrator?" : 'Apa peran Defenxor sebagai Security Integrator?' }}</span>
+                                <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                            </div>
                         </summary>
                         <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                             {{ $isEn ? 'Defenxor empowers enterprises to design, implement, integrate, and optimize diverse security technologies tailored to specific infrastructure and business requirements.' : 'Defenxor membantu enterprise merancang, mengimplementasikan, mengintegrasikan, dan mengoptimalkan berbagai teknologi keamanan sesuai kebutuhan infrastruktur dan bisnis.' }}
@@ -350,10 +354,12 @@
                     </details>
 
                     <!-- FAQ 3 -->
-                    <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                        <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                            <span style="padding-right: 16px;">{{ $isEn ? 'What are the benefits of multi-vendor security integration?' : 'Apa manfaat multi-vendor security integration?' }}</span>
-                            <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                    <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                        <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                                <span>{{ $isEn ? 'What are the benefits of multi-vendor security integration?' : 'Apa manfaat multi-vendor security integration?' }}</span>
+                                <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                            </div>
                         </summary>
                         <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                             {{ $isEn ? 'Multi-vendor integration dismantles security silos, elevates visibility, and enables disparate security technologies to work in seamless harmony within a single architecture.' : 'Integrasi multi-vendor membantu mengurangi security silo, meningkatkan visibility, dan membuat berbagai security technologies bekerja lebih harmonis dalam satu architecture.' }}
@@ -364,10 +370,12 @@
                 <!-- Column 2 (2 items) -->
                 <div class="space-y-4" style="display: flex; flex-direction: column; gap: 16px;">
                     <!-- FAQ 4 -->
-                    <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                        <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                            <span style="padding-right: 16px;">{{ $isEn ? 'Does DISI only supply security hardware?' : 'Apakah DISI hanya menyediakan security hardware?' }}</span>
-                            <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                    <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                        <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                                <span>{{ $isEn ? 'Does DISI only supply security hardware?' : 'Apakah DISI hanya menyediakan security hardware?' }}</span>
+                                <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                            </div>
                         </summary>
                         <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                             {{ $isEn ? 'No. DISI delivers end-to-end security architecture, deployment, integration, and optimization services, far beyond simply supplying physical appliances.' : 'Tidak. DISI sebaiknya diposisikan sebagai layanan security architecture, deployment, integration, dan optimization, bukan sekadar penyedia perangkat. Ini juga merupakan perubahan positioning utama yang disarankan dari halaman saat ini.' }}
@@ -375,10 +383,12 @@
                     </details>
 
                     <!-- FAQ 5 -->
-                    <details class="group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
-                        <summary class="flex justify-between items-center cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center;">
-                            <span style="padding-right: 16px;">{{ $isEn ? 'What is the difference between DISI and DIMS?' : 'Apa perbedaan DISI dan DIMS?' }}</span>
-                            <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0 group-open:rotate-45 transition-transform duration-200" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                    <details class="faq-card group p-5 transition-all" style="background-color: #ffffff; border: 1px solid #f1f5f9; box-shadow: 0 4px 14px rgba(0,0,0,0.04); border-radius: 8px; padding: 20px 24px;">
+                        <summary class="cursor-pointer select-none font-medium text-slate-900 text-sm md:text-[15px]" style="cursor: pointer; list-style: none; display: block; font-size: 14.5px; font-weight: 600; color: #1e293b; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 16px; text-align: left;">
+                                <span>{{ $isEn ? 'What is the difference between DISI and DIMS?' : 'Apa perbedaan DISI dan DIMS?' }}</span>
+                                <span class="faq-plus w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-light text-base shrink-0" style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #475569;">+</span>
+                            </div>
                         </summary>
                         <p class="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" style="color: #475569; font-size: 13.5px; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                             {{ $isEn ? 'DISI focuses on the design, deployment, and integration of security infrastructure, whereas DIMS focuses on 24/7 managed security operations and environment monitoring.' : 'DISI berfokus pada design, deployment, dan integration security infrastructure, sedangkan DIMS berfokus pada managed security operations dan pengelolaan security environment.' }}
@@ -396,14 +406,14 @@
                 <!-- Left: Text & Button -->
                 <div class="text-left">
                     <h2 class="text-2xl md:text-3xl font-semibold mb-3" style="color: #0f172a; margin-bottom: 12px; font-weight: 600; font-size: 28px;">
-                        Security Stack Works as One
+                        {{ $isEn ? 'Security Stack Works as One' : 'Security Stack yang Saling Terhubung' }}
                     </h2>
                     <p class="text-sm md:text-base leading-relaxed mb-6 max-w-lg" style="color: #475569; margin-bottom: 24px; line-height: 1.6; font-size: 15px;">
                         {{ $isEn ? 'Unify your entire security stack, eliminate vulnerabilities, and build a resilient defense ecosystem ready to scale with your business.' : 'Satukan semua security stack, kurangi security gaps, dan bangun defense ecosystem yang siap mendukung pertumbuhan bisnis Anda.' }}
                     </p>
                     <div>
                         <a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=pmuMKTp9uEuBlt-qXfsxv71xA9X3CdBLgmi2RkLAy_ZUM045QlUzSDJGTzRRNzNSWlcxSVBXUkVVWS4u&route=shorturl" target="_blank" rel="noopener noreferrer" class="inline-block text-white font-semibold text-sm transition-opacity hover:opacity-90 shadow-sm" style="background-color: #ae3033; color: #ffffff; padding: 10px 24px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600;">
-                            Design Your Security Ecosystem
+                            {{ $isEn ? 'Design Your Security Ecosystem' : 'Rancang Ekosistem Keamanan Anda' }}
                         </a>
                     </div>
                 </div>

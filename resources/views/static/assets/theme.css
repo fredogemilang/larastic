@@ -30,3 +30,24 @@
 
 .prose th:not(:last-child), .prose td:not(:last-child) { border-right-width: 1px; border-right-color: #e5e7eb; }
 
+/* Cross-browser FAQ accordion (Safari / WebKit fixes) */
+details.faq-card summary {
+    list-style: none;
+    display: block;
+    text-align: left;
+}
+details.faq-card summary::-webkit-details-marker {
+    display: none;
+}
+details.faq-card summary::marker {
+    display: none;
+    content: "";
+}
+details.faq-card .faq-plus {
+    transition: transform 0.2s ease;
+}
+details.faq-card[open] .faq-plus {
+    transform: rotate(45deg);
+}
+
+
