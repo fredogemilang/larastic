@@ -28,16 +28,19 @@ class MediaLibrary extends Component
 
     public function updatedUploads(MediaUploadService $uploadService): void
     {
-        $this->validate([
-            'uploads.*' => 'file|mimes:jpeg,png,jpg,gif,webp,mp4,webm|max:' . config('static-cms.media.max_upload_size', 51200),
-        ]);
+        $this->resetValidation('uploads');
 
-        foreach ($this->uploads as $upload) {
-            $uploadService->storeUploadedFile($upload, auth()->id());
+        try {
+            $uploadService->validateUploads($this->uploads, ['jpeg', 'jpg', 'png', 'gif', 'webp', 'avif', 'mp4', 'webm', 'pdf', 'doc', 'docx']);
+
+            foreach ($this->uploads as $upload) {
+                $uploadService->storeUploadedFile($upload, auth()->id());
+            }
+
+            $this->dispatch('notify', type: 'success', message: 'Files uploaded successfully.');
+        } finally {
+            $this->uploads = [];
         }
-
-        $this->uploads = [];
-        $this->dispatch('notify', type: 'success', message: 'Files uploaded successfully.');
     }
 
     public function editMedia(int $id): void

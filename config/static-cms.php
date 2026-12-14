@@ -91,7 +91,8 @@ return [
     'media' => [
         'disk' => 'public',
         'allowed_types' => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg'],
-        'max_upload_size' => env('CMS_MAX_UPLOAD_SIZE', 51200), // KB (50MB)
+        'max_image_upload_size' => env('CMS_MAX_IMAGE_UPLOAD_SIZE', 1024), // KB (1MB)
+        'max_upload_size' => env('CMS_MAX_UPLOAD_SIZE', 51200), // KB (50MB for non-image files)
         'responsive_sizes' => [
             'thumbnail' => ['width' => 300,  'height' => 300],
             'medium'    => ['width' => 768,  'height' => null],

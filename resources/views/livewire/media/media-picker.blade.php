@@ -25,10 +25,14 @@
                 <!-- Content Area -->
                 <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #0f172a;">
                     @if($activeTab === 'upload')
+                        @php
+                            $maxImageMb = round(config('static-cms.media.max_image_upload_size', 1024) / 1024, 1);
+                            $maxOtherMb = round(config('static-cms.media.max_upload_size', 51200) / 1024);
+                        @endphp
                         <!-- Tab: Upload -->
                         <div x-data="{ isDragging: false, uploadError: '' }"
                              x-on:livewire-upload-start="uploadError = ''"
-                             x-on:livewire-upload-error="uploadError = 'Upload gagal. Pastikan ukuran file maksimal {{ round(config('static-cms.media.max_upload_size', 51200) / 1024) }}MB dan format sesuai (JPG, PNG, GIF, WEBP, MP4, WEBM).'"
+                             x-on:livewire-upload-error="uploadError = 'Upload gagal. Batas maksimal ukuran gambar adalah {{ $maxImageMb }} MB dan file lain {{ $maxOtherMb }} MB.'"
                              x-on:dragover.prevent="isDragging = true"
                              x-on:dragleave="isDragging = false"
                              x-on:drop.prevent="isDragging = false; $refs.pickerInput.files = $event.dataTransfer.files; $refs.pickerInput.dispatchEvent(new Event('change'))"
@@ -72,9 +76,8 @@
                                 <div style="margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-size: 0.8125rem; max-width: 600px; width: 100%; text-align: center;">{{ $message }}</div>
                             @enderror
 
-                            <div style="margin-top: 2rem; color: #64748b; font-size: 0.8125rem; text-align: center; max-width: 400px;">
-                                Max upload size: {{ round(config('static-cms.media.max_upload_size', 51200) / 1024) }}MB. Supported formats: JPG, PNG, GIF, WEBP, MP4, WEBM.
-                                You will automatically be redirected to the library once your upload finishes.
+                            <div style="margin-top: 2rem; color: #64748b; font-size: 0.8125rem; text-align: center; max-width: 480px;">
+                                Maksimal ukuran: <strong style="color: #94a3b8;">{{ $maxImageMb }} MB untuk gambar</strong> (JPG, PNG, GIF, WEBP, AVIF) &bull; <strong style="color: #94a3b8;">{{ $maxOtherMb }} MB untuk video</strong> (MP4, WEBM).
                             </div>
                         </div>
                     @else

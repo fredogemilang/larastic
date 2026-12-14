@@ -27,6 +27,8 @@ class MediaPicker extends Component
         $this->showModal = true;
         $this->search = '';
         $this->activeTab = 'library';
+        $this->uploads = [];
+        $this->resetValidation();
         $this->resetPage();
     }
 
@@ -34,20 +36,25 @@ class MediaPicker extends Component
     {
         $this->showModal = false;
         $this->targetField = '';
+        $this->uploads = [];
+        $this->resetValidation();
     }
 
     public function updatedUploads(MediaUploadService $uploadService): void
     {
-        $this->validate([
-            'uploads.*' => 'file|mimes:jpeg,png,jpg,gif,webp,mp4,webm|max:' . config('static-cms.media.max_upload_size', 51200),
-        ]);
+        $this->resetValidation('uploads');
 
-        foreach ($this->uploads as $upload) {
-            $uploadService->storeUploadedFile($upload, auth()->id());
+        try {
+            $uploadService->validateUploads($this->uploads, ['jpeg', 'jpg', 'png', 'gif', 'webp', 'avif', 'mp4', 'webm']);
+
+            foreach ($this->uploads as $upload) {
+                $uploadService->storeUploadedFile($upload, auth()->id());
+            }
+
+            $this->activeTab = 'library';
+        } finally {
+            $this->uploads = [];
         }
-
-        $this->uploads = [];
-        $this->activeTab = 'library';
     }
 
     public function selectImage(int $id): void
