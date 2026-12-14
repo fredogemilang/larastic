@@ -5,25 +5,13 @@
 @endphp
 
 <div class="w-full bg-white text-gray-800">
-    <!-- Top Title & Subtitle Breadcrumb (Soft Gray Background) -->
-    <div style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 36px 16px; text-align: center;">
-        <div style="max-width: 1140px; margin: 0 auto;">
-            <h1 class="text-2xl md:text-3xl font-normal text-slate-800 mb-1.5" style="color: #1e293b; font-size: 26px; font-weight: 400; margin-bottom: 6px;">
-                {{ $isEn ? 'Cyber Security Consultant Indonesia | Defenxor DISC' : 'Cyber Security Consultant Indonesia I Defenxor DISC' }}
-            </h1>
-            <p class="text-sm md:text-base text-slate-500 font-normal" style="color: #64748b; font-size: 15px; margin: 0;">
-                Integrated Security Consulting
-            </p>
-        </div>
-    </div>
-
     <!-- Hero Section (Plain White Background) -->
     <section class="py-12 md:py-16 bg-white" style="background-color: #ffffff; padding: 48px 16px;">
         <div class="max-w-[1140px] mx-auto text-center" style="max-width: 1140px; margin: 0 auto; text-align: center;">
-            <h2 class="text-2xl md:text-3xl lg:text-[34px] font-semibold text-slate-900 leading-snug mb-4" style="color: #0f172a; font-size: 28px; line-height: 1.35; margin-bottom: 16px; font-weight: 600;">
+            <h1 class="text-2xl md:text-3xl lg:text-[34px] font-semibold text-slate-900 leading-snug mb-4" style="color: #0f172a; font-size: 28px; line-height: 1.35; margin-bottom: 16px; font-weight: 600;">
                 {{ $isEn ? 'Cyber Security Consultant Indonesia' : 'Cyber Security Consultant Indonesia' }}<br>
                 {{ $isEn ? 'for Integrated Security' : 'untuk Keamanan Terintegrasi' }}
-            </h2>
+            </h1>
             <p class="max-w-3xl mx-auto text-sm md:text-[15px] text-slate-600 leading-relaxed mb-6 font-normal" style="max-width: 760px; margin: 0 auto 24px auto; color: #475569; font-size: 15px; line-height: 1.6;">
                 @if($isEn)
                     Defenxor Intelligence Security Consulting (DISC) helps enterprises identify security gaps, manage risks, fulfill compliance requirements, and build an integrated, targeted security architecture.
