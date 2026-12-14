@@ -2,7 +2,10 @@
     @section('title', 'Media Library')
 
     <!-- Upload Area -->
-    <div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card" style="margin-bottom: 1.5rem;"
+         x-data="{ uploadError: '' }"
+         x-on:livewire-upload-start="uploadError = ''"
+         x-on:livewire-upload-error="uploadError = 'Upload gagal. Pastikan ukuran file maksimal {{ round(config('static-cms.media.max_upload_size', 51200) / 1024) }}MB dan format sesuai.'">
         <div
             x-data="{ isDragging: false }"
             x-on:dragover.prevent="isDragging = true"
@@ -12,16 +15,23 @@
             style="border: 2px dashed rgba(148,163,184,0.2); border-radius: 0.75rem; padding: 2rem; text-align: center; transition: all 0.2s; cursor: pointer;"
             @click="$refs.fileInput.click()"
         >
-            <input type="file" x-ref="fileInput" wire:model="uploads" multiple accept="image/*,.svg,.pdf,.doc,.docx" style="display: none;">
+            <input type="file" x-ref="fileInput" wire:model="uploads" multiple accept="image/*,video/mp4,video/webm" style="display: none;">
             <div class="material-symbols-outlined" style="font-size: 2.5rem; margin-bottom: 0.5rem; color: #64748b;">folder</div>
             <p style="color: #94a3b8; font-size: 0.875rem; margin: 0;">
                 <span style="color: #6366f1; font-weight: 600;">Click to upload</span> or drag and drop
             </p>
-            <p style="color: #64748b; font-size: 0.75rem; margin: 0.25rem 0 0;">Max {{ config('static-cms.media.max_upload_size', 10240) / 1024 }}MB per file</p>
+            <p style="color: #64748b; font-size: 0.75rem; margin: 0.25rem 0 0;">Max {{ round(config('static-cms.media.max_upload_size', 51200) / 1024) }}MB per file</p>
         </div>
         <div wire:loading wire:target="uploads" style="margin-top: 0.75rem; color: #a5b4fc; font-size: 0.875rem; text-align: center;">
             <span class="material-symbols-outlined" style="font-size: 1.125rem; vertical-align: middle; animation: spin 2s linear infinite;">pending</span> Uploading...
         </div>
+        <div x-show="uploadError" x-text="uploadError" style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-size: 0.8125rem; text-align: center;"></div>
+        @error('uploads')
+            <div style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-size: 0.8125rem; text-align: center;">{{ $message }}</div>
+        @enderror
+        @error('uploads.*')
+            <div style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-size: 0.8125rem; text-align: center;">{{ $message }}</div>
+        @enderror
     </div>
 
     @if(count($selected) > 0)

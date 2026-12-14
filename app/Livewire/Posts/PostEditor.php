@@ -208,6 +208,10 @@ class PostEditor extends Component
         $this->slug = Str::slug($this->slug);
 
         // Re-verify ownership on save to prevent IDOR via postId manipulation
+        if (!auth()->check()) {
+            abort(401);
+        }
+
         if ($this->postId) {
             $post = Post::find($this->postId);
             if (!$post || ($post->author_id !== auth()->id() && !auth()->user()->can('edit_all_posts'))) {

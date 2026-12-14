@@ -3,6 +3,7 @@
 namespace App\Livewire\Media;
 
 use App\Models\Media;
+use App\Services\MediaUploadService;
 use Illuminate\View\View;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -35,47 +36,14 @@ class MediaPicker extends Component
         $this->targetField = '';
     }
 
-    public function updatedUploads(): void
+    public function updatedUploads(MediaUploadService $uploadService): void
     {
         $this->validate([
             'uploads.*' => 'file|mimes:jpeg,png,jpg,gif,webp,mp4,webm|max:' . config('static-cms.media.max_upload_size', 51200),
         ]);
 
         foreach ($this->uploads as $upload) {
-            // Real MIME check — block SVG/XML regardless of extension
-            $realMime = (new \finfo(FILEINFO_MIME_TYPE))->file($upload->getRealPath());
-            if (str_contains($realMime, 'svg') || str_contains($realMime, 'xml')) {
-                continue;
-            }
-
-            $filename = $upload->getClientOriginalName();
-            $path = $upload->store('media/' . date('Y/m'), 'public');
-            $mime = $upload->getMimeType();
-
-            $width = null;
-            $height = null;
-            if (str_starts_with($mime, 'image/') && $mime !== 'image/svg+xml') {
-                try {
-                    $imageSize = getimagesize($upload->getRealPath());
-                    if ($imageSize) {
-                        $width = $imageSize[0];
-                        $height = $imageSize[1];
-                    }
-                } catch (\Exception $e) {
-                    // Skip
-                }
-            }
-
-            Media::create([
-                'filename' => $filename,
-                'disk' => 'public',
-                'path' => $path,
-                'mime_type' => $mime,
-                'size' => $upload->getSize(),
-                'width' => $width,
-                'height' => $height,
-                'uploaded_by' => auth()->id(),
-            ]);
+            $uploadService->storeUploadedFile($upload, auth()->id());
         }
 
         $this->uploads = [];
